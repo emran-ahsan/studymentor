@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#1e1b4b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="StudyMentor"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><title>StudyMentor</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Segoe UI',Roboto,sans-serif;background:linear-gradient(160deg,#1e1b4b,#0f172a 60%);color:#fff;min-height:100vh;padding-bottom:84px;overflow-x:hidden}
+header{padding:18px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:26px;font-weight:900;letter-spacing:.5px}
+header span{background:#facc15;color:#1e1b4b;font-weight:900;border-radius:20px;padding:6px 12px;font-size:13px}
+.hero{margin:10px 14px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#7c3aed,#2563eb);display:flex;align-items:center;gap:16px;box-shadow:0 10px 30px #7c3aed55;animation:pop .6s both}
+.hero h2{margin:0;font-size:24px;font-weight:900}.hero p{margin:4px 0 0;opacity:.9;font-weight:600}
+.ring{position:relative;width:104px;height:104px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .bg{stroke:#ffffff33}.ring .fg{stroke:#facc15;transition:stroke-dashoffset 1s cubic-bezier(.2,.9,.3,1)}
+.ring div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+.alert{margin:10px 14px;padding:14px;border-radius:18px;font-weight:800;font-size:16px;background:#dc2626;animation:pulse 1.4s infinite}
+.ok{background:#16a34a;animation:none}
+.warnb{background:#ea580c}
+h3{margin:18px 16px 6px;font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
+.card{margin:10px 14px;padding:14px 14px 12px;border-radius:20px;background:#1e293b;border-left:8px solid var(--c);animation:slide .5s both;position:relative;overflow:hidden}
+.card.d{opacity:.55;background:#14532d}
+.card .t{font-size:20px;font-weight:900}.card .s{font-size:13px;opacity:.8;margin:2px 0 8px;font-weight:600}
+.card .tag{position:absolute;right:12px;top:12px;background:var(--c);border-radius:12px;padding:3px 9px;font-size:12px;font-weight:900}
+.btn{border:0;border-radius:14px;padding:11px 14px;font-weight:900;font-size:15px;margin:3px 4px 0 0;color:#fff;transition:transform .12s}
+.btn:active{transform:scale(.92)}
+.go{background:#2563eb}.dn{background:#16a34a}.hw{background:#475569}.lk{background:#334155;opacity:.7}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0b1020;border-top:1px solid #334155;z-index:5}
+nav div{flex:1;text-align:center;padding:12px 0 14px;font-size:13px;font-weight:800;opacity:.55;transition:.2s}
+nav div i{display:block;font-style:normal;font-size:22px}
+nav .a{opacity:1;color:#facc15;transform:translateY(-3px)}
+.box{margin:10px 14px;padding:14px;border-radius:18px;background:#1e293b}
+.row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #334155;align-items:center;font-weight:700}
+.row small{opacity:.7;font-weight:600}.row .tm{width:88px;flex:none;color:#facc15;font-size:13px}
+.day{display:inline-block;padding:9px 14px;margin:4px 3px;border-radius:14px;background:#334155;font-weight:900}
+.day.a{background:#facc15;color:#1e1b4b}
+input,select{width:100%;padding:11px;margin:4px 0;border-radius:10px;border:2px solid #475569;background:#0f172a;color:#fff;font-size:15px;font-weight:600}
+.ov{position:fixed;inset:0;background:#0f172af2;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;animation:fade .3s}
+.ov .ring{width:230px;height:230px}.ov .ring div{font-size:48px}
+.tips{background:#1e293b;border-radius:16px;padding:12px;margin:14px 0;text-align:left;font-weight:600;font-size:15px;max-height:32vh;overflow:auto;line-height:1.45}
+.cf{position:fixed;font-size:26px;pointer-events:none;z-index:30;animation:fly 1.2s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025);box-shadow:0 0 22px #dc2626}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes flame{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.25)}}
+.fl{display:inline-block;animation:flame 1s infinite}
+</style></head><body>
+<header><b>ðŸ“š StudyMentor</b><span>Section B Â· B2</span></header>
+<div id="app"></div>
+<nav id="nav"></nav>
+<script>if(typeof Android==="undefined"){window.Android={setSchedule:function(){},notifyNow:function(t,x){try{if(window.Notification&&Notification.permission==="granted")new Notification(t,{body:x});}catch(e){}}};}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+<script>
+// ===== Timetable (Spring 2026, Year 2 Sem 1, Section B, group B2). Slots: 50 min from 8:00 AM =====
+// d: 0=Sun..4=Thu, s: slot index (0=08:00), n: number of slots, lab: sessional
+const DEF=[
+ {d:0,code:'CE 2101',title:'CE 2101',s:6,n:1,room:'8R08',t:'Mr. Shuvro'},
+ {d:0,code:'HUM 2101',title:'HUM 2101',s:7,n:1,room:'9B06',t:'Tasnim'},
+ {d:0,code:'MATH 2101',title:'MATH 2101',s:8,n:1,room:'9B06',t:'TBA'},
+ {d:0,code:'HUM 2102',title:'HUM 2102 (Lab B2)',s:10,n:2,room:'8C03',t:'TBA',lab:1},
+ {d:1,code:'HUM 2103',title:'HUM 2103',s:3,n:1,room:'8R08',t:'Nasmin'},
+ {d:1,code:'CE 2111',title:'CE 2111',s:4,n:1,room:'9B06',t:'Md. Munirul'},
+ {d:1,code:'HUM 2101',title:'HUM 2101',s:5,n:1,room:'9B06',t:'Tasnim'},
+ {d:2,code:'CE 2104',title:'CE 2104 (Lab B2)',s:3,n:3,room:'3B04',t:'Ms. Jui',lab:1},
+ {d:2,code:'CE 2111',title:'CE 2111',s:6,n:1,room:'2A04',t:'Md. Munirul'},
+ {d:2,code:'CE 2101',title:'CE 2101',s:7,n:1,room:'2A04',t:'Mr. Shuvro'},
+ {d:2,code:'CE 2101',title:'CE 2101',s:8,n:1,room:'2A04',t:'Mr. Syed'},
+ {d:3,code:'MATH 2101',title:'MATH 2101',s:0,n:1,room:'',t:'TBA'},
+ {d:3,code:'HUM 2103',title:'HUM 2103',s:1,n:1,room:'9B06',t:'Nasmin'},
+ {d:3,code:'CE 2111',title:'CE 2111',s:2,n:1,room:'8R08',t:'Mr. Nadim'},
+ {d:3,code:'CE 2102',title:'CE 2102 (Lab B2)',s:3,n:3,room:'1A04',t:'Mr. Sabuj',lab:1},
+ {d:4,code:'CE 2112',title:'CE 2112 (Lab B2)',s:3,n:3,room:'1A03',t:'Mr. Nadim',lab:1},
+ {d:4,code:'HUM 2103',title:'HUM 2103',s:6,n:1,room:'8R08',t:'Nasmin'},
+ {d:4,code:'MATH 2101',title:'MATH 2101',s:7,n:1,room:'9B06',t:'TBA'}
+];
+const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const COL=['#7c3aed','#2563eb','#059669','#d97706','#db2777','#0891b2','#65a30d','#dc2626'];
+let TT=JSON.parse(localStorage.getItem('sm_tt')||'null')||DEF;
+let S=JSON.parse(localStorage.getItem('sm_s')||'null')||{done:{},fin:{},mins:{}};
+const save=()=>{localStorage.setItem('sm_tt',JSON.stringify(TT));localStorage.setItem('sm_s',JSON.stringify(S));};
+const st=i=>480+50*i, en=(s,n)=>480+50*(s+n);
+const fmt=m=>{let h=Math.floor(m/60),mm=m%60;const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(mm).padStart(2,'0')+' '+ap;};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const colorOf=c=>COL[[...c].reduce((a,x)=>a+x.charCodeAt(0),0)%COL.length];
+function classesOn(dow){const m={};TT.filter(e=>e.d===dow).sort((a,b)=>a.s-b.s).forEach(e=>{
+ const x=m[e.code];if(!x)m[e.code]={code:e.code,title:e.title,lab:e.lab,start:st(e.s),end:en(e.s,e.n)};else x.end=Math.max(x.end,en(e.s,e.n));});
+ return Object.values(m).sort((a,b)=>a.start-b.start);}
+function nextClassDay(d){for(let k=1;k<=7;k++){const x=new Date(d);x.setDate(d.getDate()+k);if(classesOn(x.getDay()).length)return x;}return null;}
+function tasksFor(d){
+ const T=[];classesOn(d.getDay()).forEach(c=>T.push({id:'r:'+c.code,kind:'r',...c}));
+ const nd=nextClassDay(d);
+ if(nd)classesOn(nd.getDay()).forEach(c=>T.push({id:'p:'+c.code,kind:'p',forDay:DN[nd.getDay()],...c}));
+ return T;}
+
+// ===== Guidance =====
+function tips(t){
+ const lab=t.lab,m=/MATH/.test(t.code),h=/HUM/.test(t.code);
+ if(t.kind==='r'){
+  if(lab)return '1) Finish the lab report/notes TODAY while it is fresh.\n2) Write objective, procedure, data/results, conclusion.\n3) Note what went wrong and why.\n4) Write 3 viva questions and answer them.';
+  if(m)return '1) Re-solve every example from class without looking.\n2) Do 5 extra problems on today\'s topic.\n3) Mark formulas you forgot and write them on a sheet.\n4) Note doubts to ask the teacher.';
+  if(h)return '1) Write a 5-line summary of today\'s lecture from memory.\n2) Re-read notes and underline key terms.\n3) Make 3 possible exam questions and answer briefly.\n4) Note anything unclear.';
+  return '1) Close the book and write 5 key points from today\'s class from memory.\n2) Re-read notes and fill the gaps.\n3) Solve 3-5 numerical/examples.\n4) Write doubts to ask the teacher.';}
+ if(lab)return '1) Read the lab manual/objective for the next lab.\n2) Understand the procedure and the theory behind it.\n3) Prepare the data table / required formulas.\n4) Prepare likely viva questions.';
+ if(m)return '1) Skim the next topic and its definitions.\n2) Read one solved example fully.\n3) Try one problem yourself.\n4) Write down what you do not understand.';
+ return '1) Skim the next topic: headings, definitions, figures.\n2) Read the key part slowly (20 min).\n3) Write 3 questions you expect the teacher to explain.\n4) Try one example.';}
+
+// ===== State / UI =====
+let tab='today',view=null,timer=null,cur=[],selDay=new Date().getDay();
+function pct(){const T=tasksFor(new Date());const d=S.done[key(new Date())]||{};return T.length?T.filter(t=>d[t.id]).length/T.length:1;}
+function streak(){let n=0;const d=new Date();if(!S.fin[key(d)])d.setDate(d.getDate()-1);while(S.fin[key(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+
+function render(){
+ document.getElementById('nav').innerHTML=[['today','ðŸ”¥','Today'],['week','ðŸ—“ï¸','Routine'],['edit','âš™ï¸','Edit']].map(([k,i,n])=>`<div class="${tab===k?'a':''}" onclick="tab='${k}';render()"><i>${i}</i>${n}</div>`).join('');
+ document.getElementById('app').innerHTML=({today,week,edit})[tab]();}
+
+function today(){
+ const now=new Date(),k=key(now),nm=now.getHours()*60+now.getMinutes();
+ const T=tasksFor(now);cur=T;const D=S.done[k]||{};const done=T.filter(t=>D[t.id]).length,left=T.length-done;
+ const p=T.length?done/T.length:1,C=2*Math.PI*45;
+ const h=now.getHours();
+ let banner='';
+ if(!left)banner=`<div class="alert ok">âœ… All done today! You are disciplined. Rest well.</div>`;
+ else if(h>=21)banner=`<div class="alert">ðŸš¨ ${left} task(s) left and it's late! Finish them before you sleep. No excuses!</div>`;
+ else if(h>=18)banner=`<div class="alert warnb">â° ${left} task(s) left. Start your next one now!</div>`;
+ else banner=`<div class="alert warnb" style="animation:none">ðŸ“Œ Rule: every class studied the SAME day + next class prepared.</div>`;
+ const rv=T.filter(t=>t.kind==='r'),pv=T.filter(t=>t.kind==='p');
+ const card=(t,i)=>{const dn=D[t.id],lock=t.kind==='r'&&nm<t.end;
+  return `<div class="card ${dn?'d':''}" style="--c:${colorOf(t.code)};animation-delay:${i*.07}s">
+  <span class="tag">${t.kind==='r'?'REVIEW':'PREPARE'}</span>
+  <div class="t">${dn?'âœ…':t.kind==='r'?'ðŸ“–':'ðŸš€'} ${t.title}</div>
+  <div class="s">${t.kind==='r'?'Class '+fmt(t.start)+' â€“ '+fmt(t.end)+' Â· finish TODAY':'For '+t.forDay+' class at '+fmt(t.start)}</div>
+  ${dn?'<b>Completed ðŸŽ‰</b>':lock?`<button class="btn lk" onclick="alert('Finish after class ends at ${fmt(t.end)}')">ðŸ”’ After class (${fmt(t.end)})</button>`
+   :`<button class="btn go" onclick="startT(${i})">â–¶ Study</button><button class="btn dn" onclick="finish(${i},event)">âœ” Done</button>`}
+  <button class="btn hw" onclick="how(${i})">ðŸ’¡ How?</button></div>`;};
+ const nd=nextClassDay(now);
+ return `<div class="hero"><div class="ring"><svg width="104" height="104"><circle class="bg" cx="52" cy="52" r="45"/><circle class="fg" cx="52" cy="52" r="45" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg><div>${Math.round(p*100)}%</div></div>
+  <div><h2>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}!</h2><p>${DN[now.getDay()]} Â· ${done}/${T.length} done</p><p><span class="fl">ðŸ”¥</span> Streak: <b>${streak()}</b> day(s)</p><p>â± Studied today: <b>${S.mins[k]||0}</b> min</p></div></div>
+ ${banner}
+ ${rv.length?'<h3>ðŸ“– Today\'s classes: finish today</h3>'+rv.map(t=>card(t,cur.indexOf(t))).join(''):'<h3>ðŸ˜Œ No classes today</h3>'}
+ ${pv.length?`<h3>ðŸš€ Prepare for ${nd?DN[nd.getDay()]:'next class'}</h3>`+pv.map(t=>card(t,cur.indexOf(t))).join(''):''}`;}
+
+function how(i){const t=cur[i];alert((t.kind==='r'?'REVIEW ':'PREPARE ')+t.title+'\n\n'+tips(t));}
+function finish(i,ev){const t=cur[i],k=key(new Date());S.done[k]=S.done[k]||{};S.done[k][t.id]=1;
+ if(ev)confetti(ev.clientX,ev.clientY);
+ const all=cur.every(x=>S.done[k][x.id]);if(all){S.fin[k]=1;save();setTimeout(()=>{confetti(innerWidth/2,innerHeight/2,40);alert('ðŸŽ‰ ALL TASKS DONE! Streak: '+streak()+' day(s). Great discipline!');},300);}
+ save();render();}
+function confetti(x,y,n=18){const e=['ðŸŽ‰','â­','âœ¨','ðŸ”¥','ðŸ’ª','ðŸ“š'];for(let j=0;j<n;j++){const s=document.createElement('span');s.className='cf';s.textContent=e[j%e.length];s.style.left=x+'px';s.style.top=y+'px';
+ s.style.setProperty('--x',(Math.random()*300-150)+'px');s.style.setProperty('--y',(Math.random()*-300-30)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+
+// ===== Focus timer =====
+function startT(i){const t=cur[i];let total=25*60,left=total,brk=false;const C=2*Math.PI*100;
+ const ov=document.createElement('div');ov.className='ov';ov.id='ov';
+ ov.innerHTML=`<h2 style="margin:0 0 4px;font-size:26px;font-weight:900">${t.title}</h2><div id="ph" style="font-weight:800;color:#facc15">FOCUS 25 MIN Â· phone away!</div>
+ <div class="ring" style="margin:16px 0"><svg width="230" height="230"><circle class="bg" cx="115" cy="115" r="100"/><circle id="fg" class="fg" cx="115" cy="115" r="100" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div id="tx">25:00</div></div>
+ <div class="tips" id="tp">${tips(t).replace(/\n/g,'<br>')}</div>
+ <div><button class="btn dn" id="dn">âœ” I finished</button><button class="btn hw" id="cl">Close</button></div>`;
+ document.body.appendChild(ov);view=ov;
+ const fg=ov.querySelector('#fg'),tx=ov.querySelector('#tx');
+ const close=()=>{clearInterval(timer);ov.remove();view=null;render();};
+ ov.querySelector('#cl').onclick=close;
+ ov.querySelector('#dn').onclick=()=>{close();finish(i,{clientX:innerWidth/2,clientY:innerHeight/2});};
+ timer=setInterval(()=>{left--;const used=Math.round((total-left)/60);
+  tx.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+  fg.style.strokeDashoffset=C*(1-left/total);
+  if(left<=0){const k=key(new Date());if(!brk){S.mins[k]=(S.mins[k]||0)+25;save();navigator.vibrate&&navigator.vibrate([300,150,300]);Android.notifyNow('Focus done!','Take a 5 min break, then continue or mark it done.');
+   brk=true;total=left=300;ov.querySelector('#ph').textContent='BREAK 5 MIN Â· stretch & drink water';}else{brk=false;total=left=1500;ov.querySelector('#ph').textContent='FOCUS 25 MIN Â· phone away!';}}},1000);}
+window.onBack=()=>{if(view){clearInterval(timer);view.remove();view=null;render();return true;}if(tab!=='today'){tab='today';render();return true;}return false;};
+
+// ===== Routine =====
+function week(){
+ const days=[0,1,2,3,4,5,6].map(d=>`<span class="day ${selDay===d?'a':''}" onclick="selDay=${d};render()">${DN[d].slice(0,3)}</span>`).join('');
+ const L=TT.filter(e=>e.d===selDay).sort((a,b)=>a.s-b.s);
+ return `<h3>ðŸ—“ï¸ My weekly routine</h3><div style="margin:0 14px">${days}</div>
+ <div class="box">${L.length?L.map(e=>`<div class="row"><div class="tm">${fmt(st(e.s))}<br>${fmt(en(e.s,e.n))}</div><div style="flex:1"><div style="font-size:17px;font-weight:900;color:${colorOf(e.code)}">${e.title}</div><small>${e.room||''} ${e.t||''}</small></div></div>`).join(''):'<b>No class. Use this day to catch up and prepare for Sunday!</b>'}</div>
+ <div class="box"><b>Daily rule</b><br><small>Same-day review of each class + preparation for the next class day. Fri/Sat are catch-up days, so prepare for Sunday.</small></div>`;}
+
+// ===== Edit =====
+function edit(){
+ const slots=[...Array(12).keys()].map(i=>`<option value="${i}">${fmt(st(i))}</option>`).join('');
+ const L=TT.map((e,i)=>({e,i})).sort((a,b)=>a.e.d-b.e.d||a.e.s-b.e.s);
+ return `<h3>âš™ï¸ Edit routine</h3>
+ <div class="box"><b>Add a class</b>
+ <select id="ed">${DN.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select>
+ <input id="ec" placeholder="Course code (e.g. CE 2101)"><input id="et" placeholder="Name (optional)">
+ <select id="es">${slots}</select><select id="en"><option value="1">1 period (50 min)</option><option value="2">2 periods</option><option value="3">3 periods (lab)</option></select>
+ <label><input type="checkbox" id="el" style="width:auto"> Lab / sessional</label><br>
+ <button class="btn dn" onclick="addC()">âž• Add</button></div>
+ <div class="box"><b>All classes</b>${L.map(({e,i})=>`<div class="row"><div style="flex:1">${DN[e.d].slice(0,3)} ${fmt(st(e.s))} Â· <b>${e.title}</b></div><button class="btn hw" onclick="delC(${i})">âœ•</button></div>`).join('')}
+ <br><button class="btn hw" onclick="if(confirm('Reset to the original B2 routine?')){TT=DEF;save();sync();render();}">Reset routine</button></div>
+ <div class="box"><small>âš  I read your routine from the image. Please check each class and room and fix anything wrong here.</small></div>`;}
+function addC(){const v=i=>document.getElementById(i).value.trim();if(!v('ec'))return alert('Enter the course code');
+ TT.push({d:+v('ed'),code:v('ec'),title:v('et')||v('ec'),s:+v('es'),n:+v('en'),room:'',t:'',lab:document.getElementById('el').checked?1:0});save();sync();render();}
+function delC(i){TT.splice(i,1);save();sync();render();}
+
+// ===== Notifications schedule (weekly + daily) =====
+function sync(){const A=[];
+ A.push({d:0,h:7,m:0,t:'Good morning! Your study plan',x:'Open StudyMentor and see which classes you must review today.'});
+ A.push({d:0,h:20,m:0,t:'Study check',x:'Have you finished today\'s reviews and prepared for the next class? Do it now!'});
+ A.push({d:0,h:22,m:0,t:'Last call!',x:'Finish every pending study task before you sleep. Discipline = no excuses.'});
+ for(let d=0;d<7;d++)classesOn(d).forEach(c=>{const e=c.end+15;
+  A.push({d:d+1,h:Math.floor(e/60),m:e%60,t:'Class done: '+c.code,x:'Review it TODAY: recall key points, solve examples, note doubts. Open StudyMentor.'});});
+ try{Android.setSchedule(JSON.stringify(A));}catch(e){}}
+
+sync();render();
+setInterval(()=>{if(tab==='today'&&!view&&!document.activeElement.tagName.match(/INPUT|SELECT/))render();},60000);
+</script></body></html>
+
