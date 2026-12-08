@@ -109,12 +109,12 @@ function tips(t){
  return '1) Skim the next topic: headings, definitions, figures.\n2) Read the key part slowly (20 min).\n3) Write 3 questions you expect the teacher to explain.\n4) Try one example.';}
 
 // ===== State / UI =====
-let tab='today',view=null,timer=null,cur=[],selDay=new Date().getDay();
+let tab='week',view=null,timer=null,cur=[],selDay=new Date().getDay();
 function pct(){const T=tasksFor(new Date());const d=S.done[key(new Date())]||{};return T.length?T.filter(t=>d[t.id]).length/T.length:1;}
 function streak(){let n=0;const d=new Date();if(!S.fin[key(d)])d.setDate(d.getDate()-1);while(S.fin[key(d)]){n++;d.setDate(d.getDate()-1);}return n;}
 
 function render(){
- document.getElementById('nav').innerHTML=[['today','🔥','Today'],['week','🗓️','Routine'],['edit','⚙️','Edit']].map(([k,i,n])=>`<div class="${tab===k?'a':''}" onclick="tab='${k}';render()"><i>${i}</i>${n}</div>`).join('');
+ document.getElementById('nav').innerHTML=[['week','🗓️','Routine'],['today','🔥','Today'],['edit','⚙️','Edit']].map(([k,i,n])=>`<div class="${tab===k?'a':''}" onclick="tab='${k}';render()"><i>${i}</i>${n}</div>`).join('');
  document.getElementById('app').innerHTML=({today,week,edit})[tab]();}
 
 function today(){
@@ -168,7 +168,7 @@ function startT(i){const t=cur[i];let total=25*60,left=total,brk=false;const C=2
   fg.style.strokeDashoffset=C*(1-left/total);
   if(left<=0){const k=key(new Date());if(!brk){S.mins[k]=(S.mins[k]||0)+25;save();navigator.vibrate&&navigator.vibrate([300,150,300]);Android.notifyNow('Focus done!','Take a 5 min break, then continue or mark it done.');
    brk=true;total=left=300;ov.querySelector('#ph').textContent='BREAK 5 MIN · stretch & drink water';}else{brk=false;total=left=1500;ov.querySelector('#ph').textContent='FOCUS 25 MIN · phone away!';}}},1000);}
-window.onBack=()=>{if(view){clearInterval(timer);view.remove();view=null;render();return true;}if(tab!=='today'){tab='today';render();return true;}return false;};
+window.onBack=()=>{if(view){clearInterval(timer);view.remove();view=null;render();return true;}if(tab!=='week'){tab='week';render();return true;}return false;};
 
 // ===== Routine =====
 function week(){
