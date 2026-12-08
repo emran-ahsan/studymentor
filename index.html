@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1e1b4b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="StudyMentor"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><title>StudyMentor</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:'Segoe UI',Roboto,sans-serif;background:linear-gradient(160deg,#1e1b4b,#0f172a 60%);color:#fff;min-height:100vh;padding-bottom:84px;overflow-x:hidden}
-header{padding:18px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+header{padding:max(18px,env(safe-area-inset-top)) 16px 8px;display:flex;justify-content:space-between;align-items:center}
 header b{font-size:26px;font-weight:900;letter-spacing:.5px}
 header span{background:#facc15;color:#1e1b4b;font-weight:900;border-radius:20px;padding:6px 12px;font-size:13px}
 .hero{margin:10px 14px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#7c3aed,#2563eb);display:flex;align-items:center;gap:16px;box-shadow:0 10px 30px #7c3aed55;animation:pop .6s both}
@@ -27,7 +27,7 @@ h3{margin:18px 16px 6px;font-size:19px;font-weight:900;text-transform:uppercase;
 .btn:active{transform:scale(.92)}
 .go{background:#2563eb}.dn{background:#16a34a}.hw{background:#475569}.lk{background:#334155;opacity:.7}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0b1020;border-top:1px solid #334155;z-index:5}
-nav div{flex:1;text-align:center;padding:12px 0 14px;font-size:13px;font-weight:800;opacity:.55;transition:.2s}
+nav div{flex:1;text-align:center;padding:12px 0 max(14px,env(safe-area-inset-bottom));font-size:13px;font-weight:800;opacity:.55;transition:.2s}
 nav div i{display:block;font-style:normal;font-size:22px}
 nav .a{opacity:1;color:#facc15;transform:translateY(-3px)}
 .box{margin:10px 14px;padding:14px;border-radius:18px;background:#1e293b}
@@ -48,7 +48,7 @@ input,select{width:100%;padding:11px;margin:4px 0;border-radius:10px;border:2px 
 @keyframes flame{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.25)}}
 .fl{display:inline-block;animation:flame 1s infinite}
 </style></head><body>
-<header><b>ðŸ“š StudyMentor</b><span>Section B Â· B2</span></header>
+<header><b>📚 StudyMentor</b><span>Section B · B2</span></header>
 <div id="app"></div>
 <nav id="nav"></nav>
 <script>if(typeof Android==="undefined"){window.Android={setSchedule:function(){},notifyNow:function(t,x){try{if(window.Notification&&Notification.permission==="granted")new Notification(t,{body:x});}catch(e){}}};}
@@ -113,7 +113,7 @@ function pct(){const T=tasksFor(new Date());const d=S.done[key(new Date())]||{};
 function streak(){let n=0;const d=new Date();if(!S.fin[key(d)])d.setDate(d.getDate()-1);while(S.fin[key(d)]){n++;d.setDate(d.getDate()-1);}return n;}
 
 function render(){
- document.getElementById('nav').innerHTML=[['today','ðŸ”¥','Today'],['week','ðŸ—“ï¸','Routine'],['edit','âš™ï¸','Edit']].map(([k,i,n])=>`<div class="${tab===k?'a':''}" onclick="tab='${k}';render()"><i>${i}</i>${n}</div>`).join('');
+ document.getElementById('nav').innerHTML=[['today','🔥','Today'],['week','🗓️','Routine'],['edit','⚙️','Edit']].map(([k,i,n])=>`<div class="${tab===k?'a':''}" onclick="tab='${k}';render()"><i>${i}</i>${n}</div>`).join('');
  document.getElementById('app').innerHTML=({today,week,edit})[tab]();}
 
 function today(){
@@ -122,41 +122,41 @@ function today(){
  const p=T.length?done/T.length:1,C=2*Math.PI*45;
  const h=now.getHours();
  let banner='';
- if(!left)banner=`<div class="alert ok">âœ… All done today! You are disciplined. Rest well.</div>`;
- else if(h>=21)banner=`<div class="alert">ðŸš¨ ${left} task(s) left and it's late! Finish them before you sleep. No excuses!</div>`;
- else if(h>=18)banner=`<div class="alert warnb">â° ${left} task(s) left. Start your next one now!</div>`;
- else banner=`<div class="alert warnb" style="animation:none">ðŸ“Œ Rule: every class studied the SAME day + next class prepared.</div>`;
+ if(!left)banner=`<div class="alert ok">✅ All done today! You are disciplined. Rest well.</div>`;
+ else if(h>=21)banner=`<div class="alert">🚨 ${left} task(s) left and it's late! Finish them before you sleep. No excuses!</div>`;
+ else if(h>=18)banner=`<div class="alert warnb">⏰ ${left} task(s) left. Start your next one now!</div>`;
+ else banner=`<div class="alert warnb" style="animation:none">📌 Rule: every class studied the SAME day + next class prepared.</div>`;
  const rv=T.filter(t=>t.kind==='r'),pv=T.filter(t=>t.kind==='p');
  const card=(t,i)=>{const dn=D[t.id],lock=t.kind==='r'&&nm<t.end;
   return `<div class="card ${dn?'d':''}" style="--c:${colorOf(t.code)};animation-delay:${i*.07}s">
   <span class="tag">${t.kind==='r'?'REVIEW':'PREPARE'}</span>
-  <div class="t">${dn?'âœ…':t.kind==='r'?'ðŸ“–':'ðŸš€'} ${t.title}</div>
-  <div class="s">${t.kind==='r'?'Class '+fmt(t.start)+' â€“ '+fmt(t.end)+' Â· finish TODAY':'For '+t.forDay+' class at '+fmt(t.start)}</div>
-  ${dn?'<b>Completed ðŸŽ‰</b>':lock?`<button class="btn lk" onclick="alert('Finish after class ends at ${fmt(t.end)}')">ðŸ”’ After class (${fmt(t.end)})</button>`
-   :`<button class="btn go" onclick="startT(${i})">â–¶ Study</button><button class="btn dn" onclick="finish(${i},event)">âœ” Done</button>`}
-  <button class="btn hw" onclick="how(${i})">ðŸ’¡ How?</button></div>`;};
+  <div class="t">${dn?'✅':t.kind==='r'?'📖':'🚀'} ${t.title}</div>
+  <div class="s">${t.kind==='r'?'Class '+fmt(t.start)+' – '+fmt(t.end)+' · finish TODAY':'For '+t.forDay+' class at '+fmt(t.start)}</div>
+  ${dn?'<b>Completed 🎉</b>':lock?`<button class="btn lk" onclick="alert('Finish after class ends at ${fmt(t.end)}')">🔒 After class (${fmt(t.end)})</button>`
+   :`<button class="btn go" onclick="startT(${i})">▶ Study</button><button class="btn dn" onclick="finish(${i},event)">✔ Done</button>`}
+  <button class="btn hw" onclick="how(${i})">💡 How?</button></div>`;};
  const nd=nextClassDay(now);
  return `<div class="hero"><div class="ring"><svg width="104" height="104"><circle class="bg" cx="52" cy="52" r="45"/><circle class="fg" cx="52" cy="52" r="45" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg><div>${Math.round(p*100)}%</div></div>
-  <div><h2>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}!</h2><p>${DN[now.getDay()]} Â· ${done}/${T.length} done</p><p><span class="fl">ðŸ”¥</span> Streak: <b>${streak()}</b> day(s)</p><p>â± Studied today: <b>${S.mins[k]||0}</b> min</p></div></div>
+  <div><h2>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}!</h2><p>${DN[now.getDay()]} · ${done}/${T.length} done</p><p><span class="fl">🔥</span> Streak: <b>${streak()}</b> day(s)</p><p>⏱ Studied today: <b>${S.mins[k]||0}</b> min</p></div></div>
  ${banner}
- ${rv.length?'<h3>ðŸ“– Today\'s classes: finish today</h3>'+rv.map(t=>card(t,cur.indexOf(t))).join(''):'<h3>ðŸ˜Œ No classes today</h3>'}
- ${pv.length?`<h3>ðŸš€ Prepare for ${nd?DN[nd.getDay()]:'next class'}</h3>`+pv.map(t=>card(t,cur.indexOf(t))).join(''):''}`;}
+ ${rv.length?'<h3>📖 Today\'s classes: finish today</h3>'+rv.map(t=>card(t,cur.indexOf(t))).join(''):'<h3>😌 No classes today</h3>'}
+ ${pv.length?`<h3>🚀 Prepare for ${nd?DN[nd.getDay()]:'next class'}</h3>`+pv.map(t=>card(t,cur.indexOf(t))).join(''):''}`;}
 
 function how(i){const t=cur[i];alert((t.kind==='r'?'REVIEW ':'PREPARE ')+t.title+'\n\n'+tips(t));}
 function finish(i,ev){const t=cur[i],k=key(new Date());S.done[k]=S.done[k]||{};S.done[k][t.id]=1;
  if(ev)confetti(ev.clientX,ev.clientY);
- const all=cur.every(x=>S.done[k][x.id]);if(all){S.fin[k]=1;save();setTimeout(()=>{confetti(innerWidth/2,innerHeight/2,40);alert('ðŸŽ‰ ALL TASKS DONE! Streak: '+streak()+' day(s). Great discipline!');},300);}
+ const all=cur.every(x=>S.done[k][x.id]);if(all){S.fin[k]=1;save();setTimeout(()=>{confetti(innerWidth/2,innerHeight/2,40);alert('🎉 ALL TASKS DONE! Streak: '+streak()+' day(s). Great discipline!');},300);}
  save();render();}
-function confetti(x,y,n=18){const e=['ðŸŽ‰','â­','âœ¨','ðŸ”¥','ðŸ’ª','ðŸ“š'];for(let j=0;j<n;j++){const s=document.createElement('span');s.className='cf';s.textContent=e[j%e.length];s.style.left=x+'px';s.style.top=y+'px';
+function confetti(x,y,n=18){const e=['🎉','⭐','✨','🔥','💪','📚'];for(let j=0;j<n;j++){const s=document.createElement('span');s.className='cf';s.textContent=e[j%e.length];s.style.left=x+'px';s.style.top=y+'px';
  s.style.setProperty('--x',(Math.random()*300-150)+'px');s.style.setProperty('--y',(Math.random()*-300-30)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
 
 // ===== Focus timer =====
 function startT(i){const t=cur[i];let total=25*60,left=total,brk=false;const C=2*Math.PI*100;
  const ov=document.createElement('div');ov.className='ov';ov.id='ov';
- ov.innerHTML=`<h2 style="margin:0 0 4px;font-size:26px;font-weight:900">${t.title}</h2><div id="ph" style="font-weight:800;color:#facc15">FOCUS 25 MIN Â· phone away!</div>
+ ov.innerHTML=`<h2 style="margin:0 0 4px;font-size:26px;font-weight:900">${t.title}</h2><div id="ph" style="font-weight:800;color:#facc15">FOCUS 25 MIN · phone away!</div>
  <div class="ring" style="margin:16px 0"><svg width="230" height="230"><circle class="bg" cx="115" cy="115" r="100"/><circle id="fg" class="fg" cx="115" cy="115" r="100" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div id="tx">25:00</div></div>
  <div class="tips" id="tp">${tips(t).replace(/\n/g,'<br>')}</div>
- <div><button class="btn dn" id="dn">âœ” I finished</button><button class="btn hw" id="cl">Close</button></div>`;
+ <div><button class="btn dn" id="dn">✔ I finished</button><button class="btn hw" id="cl">Close</button></div>`;
  document.body.appendChild(ov);view=ov;
  const fg=ov.querySelector('#fg'),tx=ov.querySelector('#tx');
  const close=()=>{clearInterval(timer);ov.remove();view=null;render();};
@@ -166,14 +166,14 @@ function startT(i){const t=cur[i];let total=25*60,left=total,brk=false;const C=2
   tx.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
   fg.style.strokeDashoffset=C*(1-left/total);
   if(left<=0){const k=key(new Date());if(!brk){S.mins[k]=(S.mins[k]||0)+25;save();navigator.vibrate&&navigator.vibrate([300,150,300]);Android.notifyNow('Focus done!','Take a 5 min break, then continue or mark it done.');
-   brk=true;total=left=300;ov.querySelector('#ph').textContent='BREAK 5 MIN Â· stretch & drink water';}else{brk=false;total=left=1500;ov.querySelector('#ph').textContent='FOCUS 25 MIN Â· phone away!';}}},1000);}
+   brk=true;total=left=300;ov.querySelector('#ph').textContent='BREAK 5 MIN · stretch & drink water';}else{brk=false;total=left=1500;ov.querySelector('#ph').textContent='FOCUS 25 MIN · phone away!';}}},1000);}
 window.onBack=()=>{if(view){clearInterval(timer);view.remove();view=null;render();return true;}if(tab!=='today'){tab='today';render();return true;}return false;};
 
 // ===== Routine =====
 function week(){
  const days=[0,1,2,3,4,5,6].map(d=>`<span class="day ${selDay===d?'a':''}" onclick="selDay=${d};render()">${DN[d].slice(0,3)}</span>`).join('');
  const L=TT.filter(e=>e.d===selDay).sort((a,b)=>a.s-b.s);
- return `<h3>ðŸ—“ï¸ My weekly routine</h3><div style="margin:0 14px">${days}</div>
+ return `<h3>🗓️ My weekly routine</h3><div style="margin:0 14px">${days}</div>
  <div class="box">${L.length?L.map(e=>`<div class="row"><div class="tm">${fmt(st(e.s))}<br>${fmt(en(e.s,e.n))}</div><div style="flex:1"><div style="font-size:17px;font-weight:900;color:${colorOf(e.code)}">${e.title}</div><small>${e.room||''} ${e.t||''}</small></div></div>`).join(''):'<b>No class. Use this day to catch up and prepare for Sunday!</b>'}</div>
  <div class="box"><b>Daily rule</b><br><small>Same-day review of each class + preparation for the next class day. Fri/Sat are catch-up days, so prepare for Sunday.</small></div>`;}
 
@@ -181,16 +181,16 @@ function week(){
 function edit(){
  const slots=[...Array(12).keys()].map(i=>`<option value="${i}">${fmt(st(i))}</option>`).join('');
  const L=TT.map((e,i)=>({e,i})).sort((a,b)=>a.e.d-b.e.d||a.e.s-b.e.s);
- return `<h3>âš™ï¸ Edit routine</h3>
+ return `<h3>⚙️ Edit routine</h3>
  <div class="box"><b>Add a class</b>
  <select id="ed">${DN.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select>
  <input id="ec" placeholder="Course code (e.g. CE 2101)"><input id="et" placeholder="Name (optional)">
  <select id="es">${slots}</select><select id="en"><option value="1">1 period (50 min)</option><option value="2">2 periods</option><option value="3">3 periods (lab)</option></select>
  <label><input type="checkbox" id="el" style="width:auto"> Lab / sessional</label><br>
- <button class="btn dn" onclick="addC()">âž• Add</button></div>
- <div class="box"><b>All classes</b>${L.map(({e,i})=>`<div class="row"><div style="flex:1">${DN[e.d].slice(0,3)} ${fmt(st(e.s))} Â· <b>${e.title}</b></div><button class="btn hw" onclick="delC(${i})">âœ•</button></div>`).join('')}
+ <button class="btn dn" onclick="addC()">➕ Add</button></div>
+ <div class="box"><b>All classes</b>${L.map(({e,i})=>`<div class="row"><div style="flex:1">${DN[e.d].slice(0,3)} ${fmt(st(e.s))} · <b>${e.title}</b></div><button class="btn hw" onclick="delC(${i})">✕</button></div>`).join('')}
  <br><button class="btn hw" onclick="if(confirm('Reset to the original B2 routine?')){TT=DEF;save();sync();render();}">Reset routine</button></div>
- <div class="box"><small>âš  I read your routine from the image. Please check each class and room and fix anything wrong here.</small></div>`;}
+ <div class="box"><small>⚠ I read your routine from the image. Please check each class and room and fix anything wrong here.</small></div>`;}
 function addC(){const v=i=>document.getElementById(i).value.trim();if(!v('ec'))return alert('Enter the course code');
  TT.push({d:+v('ed'),code:v('ec'),title:v('et')||v('ec'),s:+v('es'),n:+v('en'),room:'',t:'',lab:document.getElementById('el').checked?1:0});save();sync();render();}
 function delC(i){TT.splice(i,1);save();sync();render();}
@@ -207,4 +207,3 @@ function sync(){const A=[];
 sync();render();
 setInterval(()=>{if(tab==='today'&&!view&&!document.activeElement.tagName.match(/INPUT|SELECT/))render();},60000);
 </script></body></html>
-
