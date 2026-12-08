@@ -57,27 +57,28 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 // ===== Timetable (Spring 2026, Year 2 Sem 1, Section B, group B2). Slots: 50 min from 8:00 AM =====
 // d: 0=Sun..4=Thu, s: slot index (0=08:00), n: number of slots, lab: sessional
 const DEF=[
- {d:0,code:'CE 2101',title:'CE 2101',s:6,n:1,room:'8R08',t:'Mr. Shuvro'},
+ {d:0,code:'CE 2101',title:'CE 2101',s:6,n:1,room:'9B06',t:'Mr. Shuvo'},
  {d:0,code:'HUM 2101',title:'HUM 2101',s:7,n:1,room:'9B06',t:'Tasnim'},
  {d:0,code:'MATH 2101',title:'MATH 2101',s:8,n:1,room:'9B06',t:'TBA'},
- {d:0,code:'HUM 2102',title:'HUM 2102 (Lab B2)',s:10,n:2,room:'8C03',t:'TBA',lab:1},
- {d:1,code:'HUM 2103',title:'HUM 2103',s:3,n:1,room:'8R08',t:'Nasmin'},
+ {d:0,code:'HUM 2102',title:'HUM 2102 (Lab B2)',s:9,n:3,room:'6C03',t:'TBA',lab:1},
+ {d:1,code:'HUM 2103',title:'HUM 2103',s:3,n:1,room:'9B06',t:'Nasrain'},
  {d:1,code:'CE 2111',title:'CE 2111',s:4,n:1,room:'9B06',t:'Md. Munirul'},
  {d:1,code:'HUM 2101',title:'HUM 2101',s:5,n:1,room:'9B06',t:'Tasnim'},
  {d:2,code:'CE 2104',title:'CE 2104 (Lab B2)',s:3,n:3,room:'3B04',t:'Ms. Jui',lab:1},
  {d:2,code:'CE 2111',title:'CE 2111',s:6,n:1,room:'2A04',t:'Md. Munirul'},
- {d:2,code:'CE 2101',title:'CE 2101',s:7,n:1,room:'2A04',t:'Mr. Shuvro'},
+ {d:2,code:'CE 2101',title:'CE 2101',s:7,n:1,room:'2A04',t:'Mr. Shuvo'},
  {d:2,code:'CE 2101',title:'CE 2101',s:8,n:1,room:'2A04',t:'Mr. Syed'},
- {d:3,code:'MATH 2101',title:'MATH 2101',s:0,n:1,room:'',t:'TBA'},
- {d:3,code:'HUM 2103',title:'HUM 2103',s:1,n:1,room:'9B06',t:'Nasmin'},
- {d:3,code:'CE 2111',title:'CE 2111',s:2,n:1,room:'8R08',t:'Mr. Nadim'},
+ {d:3,code:'MATH 2101',title:'MATH 2101',s:0,n:1,room:'9B06',t:'TBA'},
+ {d:3,code:'HUM 2103',title:'HUM 2103',s:1,n:1,room:'9B06',t:'Nasrain'},
+ {d:3,code:'CE 2111',title:'CE 2111',s:2,n:1,room:'9B06',t:'Mr. Nadim'},
  {d:3,code:'CE 2102',title:'CE 2102 (Lab B2)',s:3,n:3,room:'1A04',t:'Mr. Sabuj',lab:1},
  {d:4,code:'CE 2112',title:'CE 2112 (Lab B2)',s:3,n:3,room:'1A03',t:'Mr. Nadim',lab:1},
- {d:4,code:'HUM 2103',title:'HUM 2103',s:6,n:1,room:'8R08',t:'Nasmin'},
+ {d:4,code:'HUM 2103',title:'HUM 2103',s:6,n:1,room:'9B06',t:'Nasrain'},
  {d:4,code:'MATH 2101',title:'MATH 2101',s:7,n:1,room:'9B06',t:'TBA'}
 ];
 const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const COL=['#7c3aed','#2563eb','#059669','#d97706','#db2777','#0891b2','#65a30d','#dc2626'];
+if(localStorage.getItem('sm_v')!=='3'){localStorage.removeItem('sm_tt');localStorage.setItem('sm_v','3');}
 let TT=JSON.parse(localStorage.getItem('sm_tt')||'null')||DEF;
 let S=JSON.parse(localStorage.getItem('sm_s')||'null')||{done:{},fin:{},mins:{}};
 const save=()=>{localStorage.setItem('sm_tt',JSON.stringify(TT));localStorage.setItem('sm_s',JSON.stringify(S));};
